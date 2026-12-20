@@ -8,6 +8,12 @@ BASE="https://github.com/BRAIN-Lab-AI/PULSE/releases/download/v1.0"
 for i in 0 1 2 3 4; do
   mkdir -p "folds_vdino/fold_$i"
   echo "Downloading fold_$i ..."
-  curl -L -o "folds_vdino/fold_$i/best_model.pth" "$BASE/fold_$i.pth"
+  dest="folds_vdino/fold_$i/best_model.pth"
+  partial="$(mktemp "${dest}.XXXXXX")"
+  if ! curl --fail -L -o "$partial" "$BASE/fold_$i.pth"; then
+    rm -f "$partial"
+    exit 1
+  fi
+  mv "$partial" "$dest"
 done
 echo "Done. Verify: ls checkpoints/folds_vdino/fold_0/best_model.pth"
