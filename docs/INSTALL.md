@@ -34,7 +34,7 @@ The `requirements.txt` installs a default PyTorch. For the best build:
 - **NVIDIA GPU (CUDA):** follow the selector at https://pytorch.org/get-started/locally/
   e.g. `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121`
 - **CPU-only / Mac (Apple Silicon):** the default `pip install torch torchvision` is correct.
-  On Apple Silicon, PULSE will use the `mps` backend automatically when available.
+  On Apple Silicon, single-volume inference currently runs on CPU. Pass `--device cpu` explicitly, or leave `--device auto` to select CPU when CUDA is unavailable.
 
 ## 4. Verify the install
 ```bash
